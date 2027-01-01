@@ -9,19 +9,17 @@ class Solution:
         dummy = ListNode(0)
         dummy.next = head
 
-        current = head
-        size = 0
+        slow = dummy
+        fast = dummy
 
-        while current:
-            size += 1
-            current = current.next
+        for i in range(n):
+            fast = fast.next
 
-        current = dummy
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
 
-        for i in range(size - n):
-            current = current.next
-
-        current.next = current.next.next
+        slow.next = slow.next.next
 
         return dummy.next
         
